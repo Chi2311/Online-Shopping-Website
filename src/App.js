@@ -1,25 +1,42 @@
-import logo from './logo.svg';
 import './App.css';
+import Head from './component/layout/Head';
+import Footer from './component/layout/Footer';
+import MenuLeft from './component/layout/MenuLeft';
+import Slide from './component/layout/Slide';
 
-function App() {
+function App(props) {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Head />
+      <section>
+        <div className="container">
+          <div className="row">
+            <div className="col-sm-3">
+            <MenuLeft />
+            </div>
+            {props.children}
+          </div>
+        </div>
+      </section>
+      <Footer />
     </div>
+
   );
+
 }
 
 export default App;
+
+{/* <Head />
+<Slide />
+<section>
+  <div className="container">
+    <div className="row">
+      <div className="col-sm-3">
+       <MenuLeft />
+      </div>
+      <Content />
+    </div>
+  </div>
+</section>
+<Footer /> */}
